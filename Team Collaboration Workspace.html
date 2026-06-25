@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Collaboration Workspace</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#1f2937;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    min-height:100vh;
+}
+
+.sidebar{
+    background:#111827;
+    color:white;
+    padding:20px;
+}
+
+.sidebar h2{
+    margin-bottom:20px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:12px;
+    background:#1f2937;
+    margin-bottom:10px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.main{
+    padding:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.task{
+    background:#e5e7eb;
+    padding:10px;
+    margin-top:10px;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+.activity-log{
+    margin-top:20px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+.activity-log ul{
+    margin-top:10px;
+}
+
+.activity-log li{
+    margin-bottom:8px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Team Collaboration Workspace</h1>
+</header>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>Workspaces</h2>
+        <ul>
+            <li>Frontend Team</li>
+            <li>Backend Team</li>
+            <li>Marketing Team</li>
+        </ul>
+    </div>
+
+    <div class="main">
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Project: Website Development</h3>
+
+                <div class="task">
+                    <strong>Task:</strong> Create Landing Page
+                    <br>
+                    <strong>Assigned:</strong> John
+                </div>
+
+                <div class="task">
+                    <strong>Task:</strong> Design Dashboard
+                    <br>
+                    <strong>Assigned:</strong> Sarah
+                </div>
+
+                <input type="text" id="taskInput" placeholder="New Task">
+                <button onclick="addTask()">Add Task</button>
+            </div>
+
+            <div class="card">
+                <h3>Comments</h3>
+
+                <div id="comments">
+                    <p>John: Landing page completed.</p>
+                    <p>Sarah: Dashboard UI in progress.</p>
+                </div>
+
+                <input type="text" id="commentInput" placeholder="Add Comment">
+                <button onclick="addComment()">Post Comment</button>
+            </div>
+
+        </div>
+
+        <div class="activity-log">
+            <h3>Activity Logs</h3>
+            <ul id="logs">
+                <li>Workspace created.</li>
+                <li>Project added.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function addTask() {
+    let task = document.getElementById("taskInput").value;
+
+    if(task.trim() !== ""){
+
+        let taskDiv = document.createElement("div");
+        taskDiv.className = "task";
+        taskDiv.innerHTML =
+            "<strong>Task:</strong> " + task +
+            "<br><strong>Assigned:</strong> Unassigned";
+
+        document.querySelector(".card").appendChild(taskDiv);
+
+        addLog("Task added: " + task);
+
+        document.getElementById("taskInput").value="";
+    }
+}
+
+function addComment() {
+
+    let comment = document.getElementById("commentInput").value;
+
+    if(comment.trim() !== ""){
+
+        let p = document.createElement("p");
+        p.textContent = "User: " + comment;
+
+        document.getElementById("comments").appendChild(p);
+
+        addLog("Comment posted.");
+
+        document.getElementById("commentInput").value="";
+    }
+}
+
+function addLog(message){
+
+    let li = document.createElement("li");
+    li.textContent = message;
+
+    document.getElementById("logs").appendChild(li);
+}
+</script>
+
+</body>
+</html>
